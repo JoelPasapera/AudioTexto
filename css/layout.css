@@ -1,0 +1,40 @@
+.page {
+  width: min(100% - 2 * var(--space-5), 68rem);
+  margin-inline: auto;
+  padding-block: var(--space-7) var(--space-6);
+  display: grid;
+  gap: var(--space-7);
+}
+
+.masthead {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 34rem;
+}
+
+.workbench {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.controls {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 34rem;
+}
+
+.colophon {
+  max-width: 42rem;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  border-top: var(--line);
+  padding-top: var(--space-4);
+}
+
+@media (min-width: 56rem) {
+  .workbench {
+    grid-template-columns: minmax(20rem, 30rem) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}

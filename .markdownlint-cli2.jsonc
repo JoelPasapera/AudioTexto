@@ -1,0 +1,11 @@
+// Configuración de markdownlint para la documentación del proyecto.
+// La prosa se ajusta a 100 columnas, como el código; las tablas no se pueden partir en
+// varias líneas, así que quedan fuera de la regla de longitud.
+{
+  "config": {
+    "MD013": {
+      "line_length": 100,
+      "tables": false
+    }
+  }
+}

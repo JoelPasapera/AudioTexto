@@ -1,0 +1,54 @@
+/* Tokens de diseño: vidrio de laboratorio frío con un solo acento ámbar (el destilado). */
+:root {
+  --paper: #eef2f1;
+  --surface: #f8faf9;
+  --ink: #18211f;
+  --ink-soft: #4b5a56;
+  --glass: #7e918c;
+  --glass-faint: #cdd7d4;
+  --amber: #c47a1e;
+  --amber-deep: #8f5410;
+  --amber-glow: rgba(196, 122, 30, 0.18);
+  --verdigris: #2e7564;
+  --rust: #a8392c;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, "Book Antiqua", Georgia, serif;
+  --font-text: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", "Source Sans Pro", sans-serif;
+
+  /* Escala tipográfica 1.25 sobre 1 rem. */
+  --step--1: 0.8rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-5: 3.052rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --radius-pill: 999px;
+  --radius-soft: 6px;
+  --line: 1px solid var(--glass-faint);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101615;
+    --surface: #16201e;
+    --ink: #e6eeeb;
+    --ink-soft: #a3b3ae;
+    --glass: #6f827d;
+    --glass-faint: #2b3835;
+    --amber: #e39a3c;
+    --amber-deep: #f2b766;
+    --amber-glow: rgba(227, 154, 60, 0.2);
+    --verdigris: #5db39c;
+    --rust: #e07362;
+  }
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Alambique: el audio de tus videos en MP3</title>
+    <meta name="description" content="Extrae el audio de un video y guárdalo como MP3. Todo ocurre en tu navegador: el archivo no se sube a ningún servidor." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 2h6v9a11 11 0 1 1-6 0z' fill='%23c47a1e'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <h1 class="brand">Alambique</h1>
+        <p class="lede">Saca el audio de tus videos y guárdalo en MP3.</p>
+        <p class="assurance">El archivo se procesa en tu equipo y no se sube a ningún sitio.</p>
+      </header>
+
+      <div class="workbench">
+        <section class="still-column" aria-label="Archivo">
+          <input class="visually-hidden" id="file-input" type="file" accept="video/*,audio/*,.mkv,.webm,.mov,.m4a,.mp3,.aac,.wav,.aif,.aiff,.aifc,.flac,.ogg,.oga,.opus" />
+          <label class="still" for="file-input" data-state="idle" id="drop-zone">
+            <span class="still__vessel">
+            <svg class="flask" viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="flask-interior">
+                  <path d="M89 10 H111 V70 A71 71 0 1 1 89 70 Z" />
+                </clipPath>
+              </defs>
+              <path class="flask__back" d="M89 10 H111 V70 A71 71 0 1 1 89 70 Z" />
+              <g clip-path="url(#flask-interior)">
+                <g class="flask__liquid" id="flask-liquid">
+                  <path class="flask__wave" d="M-200 0 q12.5 -5 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V240 H-200 Z" />
+                </g>
+              </g>
+              <path class="flask__glass" d="M89 10 H111 V70 A71 71 0 1 1 89 70 Z" />
+              <path class="flask__lip" d="M82 10 H118" />
+              <path class="flask__shine" d="M62 112 A48 48 0 0 1 82 88" />
+            </svg>
+            <span class="still__reading" id="flask-reading" aria-hidden="true" hidden></span>
+            </span>
+            <span class="still__prompt">
+              <span class="still__title" id="drop-title">Suelta aquí un video</span>
+              <span class="still__hint" id="drop-hint">o haz clic para elegirlo</span>
+            </span>
+          </label>
+        </section>
+
+        <section class="controls" aria-label="Ajustes y resultado">
+          <form class="settings" id="settings">
+            <fieldset class="setting">
+              <legend class="setting__label">Calidad</legend>
+              <div class="choices choices--scale" role="presentation">
+                <label class="choice"><input type="radio" name="bitrateKbps" value="64" /><span>64</span></label>
+                <label class="choice"><input type="radio" name="bitrateKbps" value="96" /><span>96</span></label>
+                <label class="choice"><input type="radio" name="bitrateKbps" value="128" /><span>128</span></label>
+                <label class="choice"><input type="radio" name="bitrateKbps" value="160" /><span>160</span></label>
+                <label class="choice"><input type="radio" name="bitrateKbps" value="192" checked /><span>192</span></label>
+                <label class="choice"><input type="radio" name="bitrateKbps" value="256" /><span>256</span></label>
+                <label class="choice"><input type="radio" name="bitrateKbps" value="320" /><span>320</span></label>
+              </div>
+              <p class="setting__note">kbps. Más alto suena mejor y ocupa más.</p>
+            </fieldset>
+
+            <fieldset class="setting">
+              <legend class="setting__label">Canales</legend>
+              <div class="choices" role="presentation">
+                <label class="choice"><input type="radio" name="channelPreference" value="joint" checked /><span>Estéreo conjunto</span></label>
+                <label class="choice"><input type="radio" name="channelPreference" value="stereo" /><span>Estéreo</span></label>
+                <label class="choice"><input type="radio" name="channelPreference" value="mono" /><span>Mono</span></label>
+              </div>
+              <p class="setting__note">El conjunto aprovecha lo que comparten ambos canales.</p>
+            </fieldset>
+
+            <fieldset class="setting">
+              <legend class="setting__label">Frecuencia</legend>
+              <div class="choices" role="presentation">
+                <label class="choice"><input type="radio" name="ratePreference" value="original" checked /><span>Original</span></label>
+                <label class="choice"><input type="radio" name="ratePreference" value="44100" /><span>44.1 kHz</span></label>
+                <label class="choice"><input type="radio" name="ratePreference" value="48000" /><span>48 kHz</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="setting">
+              <legend class="setting__label">Codificación</legend>
+              <div class="choices" role="presentation">
+                <label class="choice"><input type="radio" name="speed" value="standard" checked /><span>Estándar</span></label>
+                <label class="choice"><input type="radio" name="speed" value="fast" /><span>Rápida</span></label>
+              </div>
+              <p class="setting__note">La rápida reparte los bits en una sola pasada y codifica hasta 1.8 veces más deprisa. Aún no se ha comparado a ciegas con la estándar.</p>
+            </fieldset>
+          </form>
+
+          <div class="status" id="status" aria-live="polite">
+            <div class="panel" id="panel-idle">
+              <p class="panel__text">Funciona con MP4, MOV, M4A, WebM y MKV, y con cualquier otro formato que tu navegador sepa reproducir.</p>
+            </div>
+
+            <div class="panel" id="panel-working" hidden>
+              <p class="panel__file" id="working-file"></p>
+              <p class="panel__source" id="working-source"></p>
+              <div class="meter">
+                <div class="meter__row"><span>Leyendo el archivo</span><span class="meter__value" id="read-value">0 %</span></div>
+                <progress class="meter__bar" id="read-bar" max="1" value="0" aria-label="Lectura del archivo"></progress>
+              </div>
+              <div class="meter">
+                <div class="meter__row"><span>Escribiendo el MP3</span><span class="meter__value" id="encode-value">0 %</span></div>
+                <progress class="meter__bar" id="encode-bar" max="1" value="0" aria-label="Escritura del MP3"></progress>
+              </div>
+              <button class="button button--quiet" type="button" id="cancel-button">Cancelar</button>
+            </div>
+
+            <div class="panel" id="panel-done" hidden>
+              <h2 class="panel__heading" id="done-name" tabindex="-1"></h2>
+              <dl class="facts" id="done-facts"></dl>
+              <audio class="preview" id="done-audio" controls preload="metadata"></audio>
+              <div class="actions">
+                <a class="button button--primary" id="download-link" download>Descargar MP3</a>
+                <button class="button button--quiet" type="button" id="again-button">Convertir otro archivo</button>
+              </div>
+              <section class="transcription" id="transcription" aria-labelledby="transcription-title">
+                <h3 class="transcription__title" id="transcription-title">Transcripción</h3>
+                <div class="transcription__controls" id="transcription-controls">
+                  <label class="field">
+                    <span class="field__label">Idioma</span>
+                    <select class="field__select" id="transcription-language"></select>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" id="transcription-audible" />
+                    <span>Escuchar mientras se transcribe</span>
+                  </label>
+                  <button class="button button--quiet" type="button" id="transcription-start">Transcribir audio</button>
+                </div>
+                <p class="transcription__note" id="transcription-note">El reconocimiento ocurre en tu equipo y va al ritmo de la reproducción: un audio de cinco minutos tarda cinco minutos.</p>
+                <div class="meter" id="transcription-meter" hidden>
+                  <div class="meter__row"><span id="transcription-phase"></span><span class="meter__value" id="transcription-time"></span></div>
+                  <progress class="meter__bar" id="transcription-bar" max="1" value="0" aria-label="Avance de la transcripción"></progress>
+                </div>
+                <div class="transcript" id="transcription-output" hidden>
+                  <p class="transcript__text" id="transcription-text"></p>
+                  <p class="transcript__interim" id="transcription-interim" aria-hidden="true"></p>
+                </div>
+                <div class="actions" id="transcription-actions" hidden>
+                  <button class="button button--quiet" type="button" id="transcription-stop">Detener</button>
+                  <button class="button button--quiet" type="button" id="transcription-copy">Copiar texto</button>
+                  <a class="button button--quiet" id="transcription-download" download>Descargar .txt</a>
+                  <label class="check" id="transcription-timestamps-option">
+                    <input type="checkbox" id="transcription-timestamps" />
+                    <span>Con marcas de tiempo</span>
+                  </label>
+                </div>
+                <p class="transcription__message" id="transcription-message" role="status" hidden></p>
+              </section>
+              <details class="technical">
+                <summary>Detalles técnicos</summary>
+                <dl class="facts facts--compact" id="technical-facts"></dl>
+              </details>
+            </div>
+
+            <div class="panel panel--error" id="panel-error" hidden>
+              <h2 class="panel__heading" id="error-title" tabindex="-1"></h2>
+              <p class="panel__text" id="error-text"></p>
+              <button class="button button--quiet" type="button" id="retry-button">Elegir otro archivo</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="colophon">
+        <p>Decodifica con el códec nativo del navegador y codifica el MP3 con un codificador propio que reparte el trabajo entre los núcleos de tu equipo.</p>
+      </footer>
+    </main>
+  </body>
+</html>
